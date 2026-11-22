@@ -1,0 +1,24 @@
+body{
+    background-image:url(image/la-r-1300-gsa-pour-gs-adventure-est-la-bmw-de-tous-les-superlatifs-par-son-equipement-de-serie-ses-performances-et-pour-la-premiere-fois-la-disponibilite-en-option-de-la-boite-automatique-1731661170.jpg);
+      width: 100%;
+    background-position: center;
+   
+    background-attachment: fixed;
+    background-repeat: repeat-x; 
+    margin: 0; animation: bgMove 20s linear infinite ;
+    
+    
+}
+
+@keyframes bgMove {
+    from {
+        background-position: 0 50%;
+    }
+    to {
+        background-position: 100% 50%;
+    }
+}
+
+
+
+
