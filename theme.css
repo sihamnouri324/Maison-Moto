@@ -1,0 +1,485 @@
+:root {
+    color-scheme: light;
+    --color-primary: #7c0e44;
+    --color-secondary: #aa5e7a;
+    --color-accent: #d49a9a;
+    --color-background: #f2dace;
+    --color-surface: #fffaf7;
+    --color-surface-muted: #f8ece7;
+    --color-text: #2e2025;
+    --color-muted: #6f5c62;
+    --color-border: #ead4d0;
+    --shadow-card: 0 12px 30px rgba(80, 31, 51, 0.09);
+    --shadow-hover: 0 18px 38px rgba(80, 31, 51, 0.15);
+    --radius-card: 1rem;
+    --transition-ui: 180ms ease;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    overflow-x: hidden;
+    background:
+        radial-gradient(ellipse at 90% 0%, rgba(212, 154, 154, 0.18), transparent 36rem),
+        var(--color-background);
+    color: var(--color-text);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+}
+
+a {
+    color: var(--color-primary);
+}
+
+a:hover {
+    color: var(--color-secondary);
+}
+
+:focus-visible {
+    outline: 3px solid var(--color-secondary);
+    outline-offset: 3px;
+}
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    min-height: 72px;
+    padding: 0.65rem 0;
+    background: rgba(124, 14, 68, 0.97) !important;
+    box-shadow: 0 6px 24px rgba(60, 13, 36, 0.16);
+    backdrop-filter: blur(12px);
+}
+
+.navbar .container-fluid {
+    gap: 1rem;
+    max-width: 1440px;
+    padding-inline: clamp(1rem, 3vw, 2.5rem);
+}
+
+.navbar .navbar-brand,
+.navbar .nav-link {
+    color: #fffaf7 !important;
+}
+
+.navbar .navbar-brand {
+    font-size: 1.15rem;
+    font-weight: 750;
+    letter-spacing: 0.02em;
+}
+
+.navbar .navbar-brand::before {
+    content: "M";
+    display: inline-grid;
+    width: 2rem;
+    height: 2rem;
+    margin-right: 0.55rem;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.46);
+    border-radius: 0.7rem;
+    color: #f2dace;
+    font-size: 1rem;
+}
+
+.navbar .navbar-nav {
+    align-items: center;
+    gap: 0.15rem;
+}
+
+.navbar .nav-link {
+    border-radius: 0.6rem;
+    padding: 0.55rem 0.7rem !important;
+    transition: background-color var(--transition-ui), color var(--transition-ui);
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link[aria-current="page"] {
+    background: rgba(255, 250, 247, 0.14);
+    color: #fff !important;
+}
+
+.navbar .navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.navbar .navbar-toggler-icon {
+    filter: brightness(0) invert(1);
+}
+
+.navbar .dropdown-menu {
+    border: 1px solid var(--color-border);
+    border-radius: 0.8rem;
+    box-shadow: var(--shadow-card);
+}
+
+.navbar .dropdown-item:active {
+    background: var(--color-primary);
+}
+
+.navbar .nav-search {
+    display: flex;
+    gap: 0.4rem;
+}
+
+.navbar .nav-search .form-control {
+    width: min(15rem, 28vw);
+    border-color: rgba(255, 255, 255, 0.35);
+}
+
+main.container,
+main.container-fluid,
+.container.py-2,
+.container.mt-5 {
+    padding-top: clamp(1.5rem, 4vw, 3rem) !important;
+    padding-bottom: 3.5rem !important;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+    color: var(--color-primary);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.btn {
+    min-height: 42px;
+    border-radius: 0.65rem;
+    font-weight: 650;
+    transition: transform var(--transition-ui), box-shadow var(--transition-ui), background-color var(--transition-ui);
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn-primary,
+.btn-success {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary);
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-success:hover,
+.btn-success:focus {
+    border-color: #5f0b34;
+    background-color: #5f0b34;
+}
+
+.btn-outline-primary {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.btn-outline-primary:hover {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+}
+
+.btn-warning {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+}
+
+.card,
+.table,
+.alert,
+.form-control,
+.form-select {
+    border-color: var(--color-border);
+}
+
+.card {
+    overflow: hidden;
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+}
+
+.table {
+    --bs-table-bg: var(--color-surface);
+}
+
+.form-control,
+.form-select {
+    min-height: 44px;
+    border-radius: 0.65rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--color-secondary);
+    box-shadow: 0 0 0 0.2rem rgba(170, 94, 122, 0.18);
+}
+
+.accueil-page .accueil-content {
+    max-width: 1240px;
+    color: var(--color-text);
+}
+
+.accueil-page .accueil-content h1,
+.accueil-page .accueil-content h2,
+.accueil-page .accueil-content h3 {
+    color: var(--color-primary);
+}
+
+.accueil-page .accueil-hero {
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: clamp(2rem, 6vw, 4.5rem);
+    border: 0;
+    border-radius: 1.5rem;
+    color: #fffaf7;
+    background:
+        linear-gradient(100deg, rgba(48, 10, 29, 0.88), rgba(87, 30, 55, 0.55)),
+        url("image/la-r-1300-gsa-pour-gs-adventure-est-la-bmw-de-tous-les-superlatifs-par-son-equipement-de-serie-ses-performances-et-pour-la-premiere-fois-la-disponibilite-en-option-de-la-boite-automatique-1731661170.jpg") center 48% / cover;
+    box-shadow: var(--shadow-hover);
+}
+
+.accueil-page .accueil-hero h1,
+.accueil-page .accueil-hero p {
+    color: #fffaf7;
+}
+
+.accueil-page .accueil-hero h1 {
+    max-width: 760px;
+    font-family: inherit;
+    font-size: clamp(2.5rem, 6vw, 4.6rem);
+    line-height: 1.04;
+}
+
+.accueil-page .accueil-hero p {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+}
+
+.accueil-page .accueil-section h2 {
+    font-family: inherit;
+}
+
+.accueil-page .accueil-category {
+    flex: 1 1 190px;
+    border-color: var(--color-border);
+    border-radius: 0.85rem;
+    background: var(--color-surface);
+    box-shadow: 0 5px 16px rgba(80, 31, 51, 0.05);
+    color: var(--color-text);
+    transition: transform var(--transition-ui), box-shadow var(--transition-ui);
+}
+
+.accueil-page .accueil-category:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-accent);
+    background: #fff;
+    box-shadow: var(--shadow-card);
+    color: var(--color-text);
+}
+
+.accueil-page .accueil-category span,
+.accueil-page .accueil-product-category {
+    color: var(--color-secondary);
+}
+
+.accueil-page .accueil-category small {
+    color: var(--color-muted);
+}
+
+.accueil-page .accueil-section-heading a {
+    color: var(--color-primary);
+}
+
+.accueil-page .accueil-product {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+    transition: transform var(--transition-ui), box-shadow var(--transition-ui);
+}
+
+.accueil-page .accueil-product:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+}
+
+.accueil-page .accueil-product-price {
+    color: var(--color-primary);
+}
+
+.catalogue-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 1.25rem;
+}
+
+.catalogue-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    transition: transform var(--transition-ui), box-shadow var(--transition-ui);
+}
+
+.catalogue-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+}
+
+.catalogue-card-image {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    background: var(--color-surface-muted);
+}
+
+.catalogue-card .card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+.catalogue-card .card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-top: auto;
+    padding-top: 1rem;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 1.1rem;
+}
+
+.category-card {
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+    transition: transform var(--transition-ui), box-shadow var(--transition-ui);
+}
+
+.category-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+}
+
+.category-card img {
+    display: block;
+    width: 100%;
+    height: 145px;
+    object-fit: cover;
+}
+
+.category-card-placeholder {
+    height: 145px;
+    background: linear-gradient(135deg, var(--color-surface-muted), var(--color-accent));
+}
+
+.category-card-body {
+    padding: 1rem 1.1rem;
+}
+
+.category-card-body h2 {
+    margin-bottom: 0.35rem;
+    font-size: 1.1rem;
+}
+
+.category-card-body p {
+    margin: 0;
+    color: var(--color-muted);
+}
+
+.product-detail-image {
+    width: 100%;
+    max-height: 520px;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-card);
+    background: var(--color-surface-muted);
+    object-fit: contain;
+}
+
+.auth-page {
+    background: var(--color-background);
+}
+
+.auth-page .auth-background-image {
+    opacity: 0.16;
+}
+
+.auth-page .form {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: rgba(124, 14, 68, 0.94);
+    box-shadow: var(--shadow-hover);
+}
+
+.auth-page .form h2 {
+    color: var(--color-primary);
+}
+
+.auth-page .form input:not([type="hidden"]) {
+    max-width: 100%;
+}
+
+.auth-page .btnn {
+    border-radius: 0.65rem;
+    background: var(--color-accent);
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+@media (max-width: 991.98px) {
+    .navbar .navbar-nav {
+        align-items: stretch;
+        padding-top: 0.5rem;
+    }
+
+    .navbar .nav-search {
+        margin: 0.4rem 0 0.7rem;
+    }
+
+    .navbar .nav-search .form-control {
+        width: 100%;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .accueil-page .accueil-hero {
+        min-height: 260px;
+        padding: 1.5rem;
+    }
+
+    .category-card img {
+        height: 125px;
+    }
+
+    .catalogue-card-image {
+        height: 200px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
